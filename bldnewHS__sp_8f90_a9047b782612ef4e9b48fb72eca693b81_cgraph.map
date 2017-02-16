@@ -1,0 +1,11 @@
+<map id="bldnewhs_sp" name="bldnewhs_sp">
+<area shape="rect" id="node2" href="$univscaling_8f90.html#abd1792db4706499efc6ee52942a2c5af" title="univscale_sub" alt="" coords="152,19,257,45"/>
+<area shape="rect" id="node3" href="$genX_8f90.html#ac5f47d1a5402fc413f7a293a43c9e048" title="genx" alt="" coords="179,69,230,96"/>
+<area shape="rect" id="node4" href="$fittingoutput_8f90.html#ab8abcacb857d1064ce180fb661e7fac4" title="fittingoutput" alt="" coords="305,31,396,57"/>
+<area shape="rect" id="node6" href="$panic_8f90.html#ae202f9aec3677dd07b9dfb653dfda5dc" title="panic" alt="" coords="324,107,377,133"/>
+<area shape="rect" id="node5" href="$getdipole_8f90.html#a14339ada2d299d827f7f7d7572725b46" title="getdipole" alt="" coords="459,5,534,32"/>
+<area shape="rect" id="node7" href="$wrtcfgs_8f90.html#aa328ba8b2bb96c88d58c7d02e08e06c3" title="wrtcfgs" alt="" coords="464,56,529,83"/>
+<area shape="rect" id="node8" href="$allocatediag_8f90.html#a301b9bb5186ad33388a022a9e396b2c1" title="allocatediag" alt="" coords="451,107,542,133"/>
+<area shape="rect" id="node9" href="$diagmyh_8f90.html#a4423b3f9fa205293edcd0294afedd3f1" title="diagmyh" alt="" coords="461,157,532,184"/>
+<area shape="rect" id="node10" href="$deallocatediag_8f90.html#a7551aefd903b37ff282ca8bc93c0d7ee" title="deallocatediag" alt="" coords="444,208,549,235"/>
+</map>

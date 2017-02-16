@@ -1,0 +1,6 @@
+<map id="subgraphsp2::progressloop" name="subgraphsp2::progressloop">
+<area shape="rect" id="node2" href="$namespacesubgraphsp2.html#aaef749e3b42a5f222d762e1d5bc0b664" title="subgraphsp2::extractsubgraph" alt="" coords="253,5,450,32"/>
+<area shape="rect" id="node3" href="$namespacesubgraphsp2.html#a91f70d559b2c9ad4071fb92af7bc08c0" title="subgraphsp2::normalizesubgraph" alt="" coords="245,56,458,83"/>
+<area shape="rect" id="node4" href="$namespacesubgraphsp2.html#a1e583bd1333ab18e64ea228b9cd73c16" title="subgraphsp2::subgraphsp2loop" alt="" coords="250,107,453,133"/>
+<area shape="rect" id="node5" href="$namespacesubgraphsp2.html#a90dcb73ba3da0eee31df55520ad18127" title="subgraphsp2::subgraphsparse2dense" alt="" coords="232,157,471,184"/>
+</map>

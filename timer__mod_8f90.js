@@ -1,0 +1,27 @@
+var timer__mod_8f90 =
+[
+    [ "init_timer", "timer__mod_8f90.html#a652d0fd5562b2638a8bd77c3447802fe", null ],
+    [ "shutdown_timer", "timer__mod_8f90.html#a2a60a2b3c23c65c0cfeebc5bb5721a7a", null ],
+    [ "start_timer", "timer__mod_8f90.html#aa5e9daf18a058dcc7aae6ad56a86e52b", null ],
+    [ "stop_timer", "timer__mod_8f90.html#adb7835e62657d4257bdf8093a1cbd206", null ],
+    [ "timer_results", "timer__mod_8f90.html#a242328cd311456936739c8dc788b203d", null ],
+    [ "dense2sparse_timer", "timer__mod_8f90.html#aa030c3a1de5a528b075f78dd754b5d0f", null ],
+    [ "dmbuild_timer", "timer__mod_8f90.html#a698a4bf41f2b802eade26e7780e93b83", null ],
+    [ "latte_timer", "timer__mod_8f90.html#a74d9473a174a106b0ecad619742d001e", null ],
+    [ "num_timers", "timer__mod_8f90.html#a8cee34400dcae0b3e5554d54fe85c160", null ],
+    [ "sp2all_timer", "timer__mod_8f90.html#a8a127b5211af9bc453064d58659c5845", null ],
+    [ "sp2sparse_timer", "timer__mod_8f90.html#aad916083a903f0641129d35a9dbfda04", null ],
+    [ "sparse2dense_timer", "timer__mod_8f90.html#a2e941cd41594e6e3ed72e49de778e55b", null ],
+    [ "tavg", "timer__mod_8f90.html#ae00baf58294072b391e2f0e16d722dd4", null ],
+    [ "tclock_max", "timer__mod_8f90.html#aa20e585a78e1f95e78ef7e1ca60b2add", null ],
+    [ "tclock_rate", "timer__mod_8f90.html#a907476a84e85af41929c59e9ce2e8d67", null ],
+    [ "tcount", "timer__mod_8f90.html#a0721f69b06c5e6128cd43d9e9ae516da", null ],
+    [ "tname", "timer__mod_8f90.html#ae67ebd77af0d9e3352e2d72156a4b078", null ],
+    [ "tpercent", "timer__mod_8f90.html#a1eb41ad2a3fcbc21aeefc4a028f2a10b", null ],
+    [ "tstart", "timer__mod_8f90.html#a328addcfb6952f33500c0f7e6ef46b4e", null ],
+    [ "tstart_clock", "timer__mod_8f90.html#a58c9679a2b65567e1503911e32e55d35", null ],
+    [ "tstop_clock", "timer__mod_8f90.html#a46d03013c6d59a7458d39d27d55b47c3", null ],
+    [ "tsum", "timer__mod_8f90.html#a348002911070c298790a605f0906ca90", null ],
+    [ "ttotal", "timer__mod_8f90.html#a08585460e2b9e6469a04d5be049dbe07", null ],
+    [ "tx", "timer__mod_8f90.html#ab045b4714272b0f9058f3e1550cd8d91", null ]
+];

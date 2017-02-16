@@ -1,0 +1,17 @@
+<map id="sp2pure_sparse_parallel" name="sp2pure_sparse_parallel">
+<area shape="rect" id="node2" href="$gershgorin_8f90.html#a4e40de65a58a3a194328f5f6685a7b0f" title="gershgorin" alt="" coords="260,5,343,32"/>
+<area shape="rect" id="node3" href="$namespacesparsesp2.html#a9a758c18879de5856083f761728ae220" title="sparsesp2::dense2sparse" alt="" coords="216,56,387,83"/>
+<area shape="rect" id="node4" href="$namespacesparsesp2.html#a8156dfeb78396772f98dd78860fa3422" title="sparsesp2::sp2loop" alt="" coords="234,107,369,133"/>
+<area shape="rect" id="node13" href="$namespacehomolumo.html#a1efeb3a2f5df8dc445615c82cb04651e" title="homolumo::homolumogap" alt="" coords="216,157,387,184"/>
+<area shape="rect" id="node14" href="$namespacesparsesp2.html#a24b45b86422b4ae0409fae991a30ecf6" title="sparsesp2::sparse2dense" alt="" coords="216,208,387,235"/>
+<area shape="rect" id="node15" href="$namespacematrixio.html#a6816dee24d5b8b2f2a8de13501a917ad" title="matrixio::writehmatrix" alt="" coords="228,259,375,285"/>
+<area shape="rect" id="node16" href="$namespacematrixio.html#a310d3946fc5159aeb6699c73e435ce69" title="matrixio::writedmatrix" alt="" coords="228,309,375,336"/>
+<area shape="rect" id="node5" href="$namespacesparsemath.html#abe90f21684af9cd991d92a4e8d9b709a" title="sparsemath::sparsex2" alt="" coords="444,31,595,57"/>
+<area shape="rect" id="node6" href="$namespacesparsemath.html#a6b881546afb5f8fd878af403eab493fd" title="sparsemath::sparseadd" alt="" coords="440,81,599,108"/>
+<area shape="rect" id="node7" href="$namespacesparsemath.html#aabdeab4f470c22e03cb4a418e30d98a7" title="sparsemath::sparsesetx2" alt="" coords="435,132,604,159"/>
+<area shape="rect" id="node8" href="$panic_8f90.html#ae202f9aec3677dd07b9dfb653dfda5dc" title="panic" alt="" coords="493,183,546,209"/>
+<area shape="rect" id="node9" href="$wrtcfgs_8f90.html#aa328ba8b2bb96c88d58c7d02e08e06c3" title="wrtcfgs" alt="" coords="672,107,737,133"/>
+<area shape="rect" id="node10" href="$allocatediag_8f90.html#a301b9bb5186ad33388a022a9e396b2c1" title="allocatediag" alt="" coords="659,157,750,184"/>
+<area shape="rect" id="node11" href="$diagmyh_8f90.html#a4423b3f9fa205293edcd0294afedd3f1" title="diagmyh" alt="" coords="669,208,740,235"/>
+<area shape="rect" id="node12" href="$deallocatediag_8f90.html#a7551aefd903b37ff282ca8bc93c0d7ee" title="deallocatediag" alt="" coords="652,259,757,285"/>
+</map>
