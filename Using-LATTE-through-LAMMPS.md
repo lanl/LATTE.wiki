@@ -1,5 +1,5 @@
-Introduction
-============
+DFTB Based Quantum Molecular Dynamics Simulation using LAMMPS and LATTE: Step-by-step tutorial
+==============================================================================================
 
 This notes (LA-UR number ’LA-UR-17-27187’) are intended to give a
 step-by-step “howto” run a Density Functional Tight-Binding (DFTB) based
