@@ -84,18 +84,20 @@ and for LATTE go to:
 Compiling LATTE:
 ----------------
 
-We recommend to compile LATTE with PROGRESS and BML libraries. We
-explain how to get and install these libraries in a section below. The
-first code that must be compiled is the LATTE code because it has to be
-compiled as a library so that it can be linked with LAMMPS. In order to
-compile the LATTE code we proceed as following. We enter the LATTE
-directory (`cd ~/LATTE`) and modify the `makefile.CHOICES` file
-according to the operative system, libraries, compiler, etc. There are
-several examples of `makefile.CHOICES` files inside the makefiles
-directory (`~/LATTE/makefiles`) that could be used as a template to
-replace the `makefile.CHOICES` that is located in the main directory.
-**IMPORTANT:** Make sure that the `MAKELIB` variable is set ot `ON`
-(`MAKELIB = ON`) to be able to compile LATTE as a library.
+We recommend to compile LATTE with
+[PROGRESS](https://github.com/lanl/qmd-progress) and
+[BML](https://github.com/lanl/bml) libraries. We explain how to get and
+install these libraries in a section below. The first code that must be
+compiled is the LATTE code because it has to be compiled as a library so
+that it can be linked with LAMMPS. In order to compile the LATTE code we
+proceed as following. We enter the LATTE directory (`cd ~/LATTE`) and
+modify the `makefile.CHOICES` file according to the operative system,
+libraries, compiler, etc. There are several examples of
+`makefile.CHOICES` files inside the makefiles directory
+(`~/LATTE/makefiles`) that could be used as a template to replace the
+`makefile.CHOICES` that is located in the main directory. **IMPORTANT:**
+Make sure that the `MAKELIB` variable is set ot `ON` (`MAKELIB = ON`) to
+be able to compile LATTE as a library.
 
 If you are running on `x86_64` GNU/Linux Ubuntu 16.04 with the packages
 that we suggested to install, then the actual `makefile.CHOICES` should
@@ -129,6 +131,12 @@ LATTE location. There are more instructions in the README file inside
           $ make yes-molecule 
           $ make serial
         
+
+A test for the LATTE-LAMMPS insterface can be done within the LATTE
+foder. For this, check that the appropriate path to both LATTE and
+LAMMPS are set in `/LATTE/tests/test_lmp.sh`. Then while being inside
+the LATTE folder we can type: `make test_lmp`. A series of tests testing
+latte-lammps interface will follow.
 
 Running an example calculation
 ------------------------------
@@ -304,9 +312,10 @@ In the latte input set the flag RESTARTLIB to 1, this is
 Compiling LATTE with PROGRESS and BML libraries
 ===============================================
 
-The latte program can benefit a lot when run using both PROGRESS and BML
-libraries. In this section we will explain how to install both of these
-libraries.
+The latte program can benefit a lot when run using both
+[PROGRESS](https://github.com/lanl/qmd-progress) and
+[BML](https://github.com/lanl/bml) libraries. In this section we will
+explain how to install both of these libraries.
 
 Installing the libraries
 ------------------------
