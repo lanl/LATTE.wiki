@@ -84,11 +84,11 @@ and for LATTE go to:
 Compiling LATTE:
 ----------------
 
-We recomend to compile LATTE with PROGRESS and BML libraries. In
-senction \[progbml\] we explain how to get and install these libraies.
-The first code that must be compiled is the LATTE code because it has to
-be compiled as a library so that it can be linked with LAMMPS. In order
-to compile the LATTE code we proceed as following. We enter the LATTE
+We recommend to compile LATTE with PROGRESS and BML libraries. We
+explain how to get and install these libraries in a section below. The
+first code that must be compiled is the LATTE code because it has to be
+compiled as a library so that it can be linked with LAMMPS. In order to
+compile the LATTE code we proceed as following. We enter the LATTE
 directory (`cd ~/LATTE`) and modify the `makefile.CHOICES` file
 according to the operative system, libraries, compiler, etc. There are
 several examples of `makefile.CHOICES` files inside the makefiles
@@ -301,12 +301,17 @@ steps are the following. Copy the `restart.latte.100.dat` file into
 In the latte input set the flag RESTARTLIB to 1, this is
 `RESTARTLIB= 1`. Now the program can be rerun as usual.
 
-Installing PROGRESS and BML libraries {#progbml}
-=====================================
+Compiling LATTE with PROGRESS and BML libraries
+===============================================
 
 The latte program can benefit a lot when run using both PROGRESS and BML
 libraries. In this section we will explain how to install both of these
-libraries. Clone the BML library (in your home directory) by doing[^1]:
+libraries.
+
+Installing the libraries
+------------------------
+
+Clone the BML library (in your home directory) by doing[^1]:
 
         $ cd 
         $ git clone git@github.com:lanl/bml.git
@@ -348,8 +353,51 @@ same steps as for the bml library.
 You can test the installation by typing `$ make tests` in the same way
 as it is done for BML.
 
-Compiling LATTE with PROGRESS and BML libraries
-===============================================
+Compiling with LATTE
+--------------------
+
+Open the `makefile.CHOICES` file in the LATTE folder and uncomment the
+following lines:
+
+        PROGRESS = ON
+        PROGRESS_PATH= $(HOME)/qmd-progress/install/lib
+        BML_PATH= $(HOME)/bml/install/lib
+        
+
+Make sure that the path where the PROGRESS and BML libraries are
+installed are the correct ones. NOTE: Sometimes, depending on the
+architecture the libraries are installed in `/lib64` instead of `/lib`.
+After the afforemention changes done to the `makefile.CHOICES` file
+proceed Compiling with the “make” command as before.
+
+Compiling with LAMMPS-LATTE
+---------------------------
+
+Once latte is properly compiled with PROGRESS and BML and the tests are
+passing. Proceed to go inside the `/lammps/lib/latte` folder and change
+the following lines of the `Makefile.lammps` file:
+
+        latte_SYSINC  = -I${latte_PATH}/src -I${bml_PATH}/install/include -I${progress_PATH}/install/include     
+        
+        latte_SYSLIB  += -L${progress_PATH}/install/lib -lprogress -L${bml_PATH}/install/lib -lbml 
+        latte_SYSLIB  += -L${metis_PATH}/install -lmetis
+        
+
+Once this lines are uncomment, recompile lammps as before.
+
+Note on BLAS and LAPACK:
+========================
+
+LATTE is heavily relying on these libraries and so are the BML and
+PROGRESS libraries. Having these libraries properly linked with the code
+is very important for the performance of the simulations. Right now we
+are supporting both the GNU and Intel version of the libraries. The
+Intel version of the library can also be compiled with gfortran without
+problems since they are provided by the vendors. Sometimes even if we
+are using GNU compilers we can still benefit from the speed of the Intel
+LAPACK/BLAS implementation. So far the latter is the best combination we
+have seen is to use the GNU compilers and the MKL(Intel) version of
+LAPACK/BLAS libraries.
 
 Contacts:
 =========
