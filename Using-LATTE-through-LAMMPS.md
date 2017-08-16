@@ -84,6 +84,8 @@ and for LATTE go to:
 Compiling LATTE:
 ----------------
 
+We recomend to compile LATTE with PROGRESS and BML libraries. In
+senction \[progbml\] we explain how to get and install these libraies.
 The first code that must be compiled is the LATTE code because it has to
 be compiled as a library so that it can be linked with LAMMPS. In order
 to compile the LATTE code we proceed as following. We enter the LATTE
@@ -299,6 +301,56 @@ steps are the following. Copy the `restart.latte.100.dat` file into
 In the latte input set the flag RESTARTLIB to 1, this is
 `RESTARTLIB= 1`. Now the program can be rerun as usual.
 
+Installing PROGRESS and BML libraries {#progbml}
+=====================================
+
+The latte program can benefit a lot when run using both PROGRESS and BML
+libraries. In this section we will explain how to install both of these
+libraries. Clone the BML library (in your home directory) by doing[^1]:
+
+        $ cd 
+        $ git clone git@github.com:lanl/bml.git
+        
+
+Take a loot at the `example_build.sh` file which has a set of
+instructions for configuring. Configure the installation by typing:
+
+        $ sh example_build.sh
+        
+
+The `build.sh` script is called and the installation is configured by
+creating the `build` directory. Go into the build directory and type:
+
+        $ make
+        $ make install
+        
+
+To ensure bml is installed correctly type `$ make tests` or
+`$ make test ARGS="-V"` to see details of the output. Series of tests
+results should follow.
+
+After BML is installed, return to you home folder and “clone” the
+PROGRESS repository. To do this type:
+
+        $ cd 
+        $ git clone git@github.com:lanl/progress.git
+        
+
+Once the folder is cloned, cd into that folder and use the
+`example_build.sh` file to configure the installation by following the
+same steps as for the bml library.
+
+        $ sh example_build.sh
+        $ cd build
+        $ make; make install 
+        
+
+You can test the installation by typing `$ make tests` in the same way
+as it is done for BML.
+
+Compiling LATTE with PROGRESS and BML libraries
+===============================================
+
 Contacts:
 =========
 
@@ -311,4 +363,6 @@ Contacts:
 -   For problems with LATTE please contact Marc Cawkwell, email:
     cawkwell@lanl.gov
 
-
+[^1]: In order to have access to the repository you should have a github
+    account and make sure to add your public ssh key is added in the
+    configuration windows of github account.
