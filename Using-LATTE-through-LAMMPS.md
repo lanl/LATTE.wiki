@@ -23,9 +23,9 @@ dynamics (MD) simulation with LAMMPS using the forces computed at the
 DFTB level of theory with LATTE. A Description of the latte-lammps
 interface can be found in <http://lammps.sandia.gov/doc/fix_latte.html>
 This interface has been developed by C. F. A. Negre, M. J. Cawkwell and
-S. J. Plimpton part of the EXAALT (Molecular Dynamics at the Exascale:
-Spanning the Accuracy, Length and Time Scales for Critical Problems in
-Materials Science) ECP ([Exascale Computing
+S. J. Plimpton as part of the EXAALT (Molecular Dynamics at the
+Exascale: Spanning the Accuracy, Length and Time Scales for Critical
+Problems in Materials Science) ECP ([Exascale Computing
 Project](https://www.exascaleproject.org/)).
 
 Requirements
