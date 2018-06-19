@@ -322,21 +322,21 @@ Installing the libraries
 
 Clone the BML library (in your home directory) by doing[^1]:
 
-        $ cd 
-        $ git clone git@github.com:lanl/bml.git
+          $ cd 
+          $ git clone git@github.com:lanl/bml.git
         
 
 Take a look at the `example_build.sh` file which has a set of
 instructions for configuring. Configure the installation by typing:
 
-        $ sh example_build.sh
+          $ sh example_build.sh
         
 
 The `build.sh` script is called and the installation is configured by
 creating the `build` directory. Go into the build directory and type:
 
-        $ make
-        $ make install
+          $ make
+          $ make install
         
 
 To ensure bml is installed correctly type `$ make tests` or
@@ -346,17 +346,17 @@ results should follow.
 After BML is installed, return to you home folder and “clone” the
 PROGRESS repository. To do this type:
 
-        $ cd 
-        $ git clone git@github.com:lanl/progress.git
+          $ cd 
+          $ git clone git@github.com:lanl/progress.git
         
 
 Once the folder is cloned, cd into that folder and use the
 `example_build.sh` file to configure the installation by following the
 same steps as for the bml library.
 
-        $ sh example_build.sh
-        $ cd build
-        $ make; make install 
+          $ sh example_build.sh
+          $ cd build
+          $ make; make install 
         
 
 You can test the installation by typing `$ make tests` in the same way
@@ -368,9 +368,9 @@ Compiling with LATTE
 Open the `makefile.CHOICES` file in the LATTE folder and uncomment the
 following lines:
 
-        PROGRESS = ON
-        PROGRESS_PATH= $(HOME)/qmd-progress/install/lib
-        BML_PATH= $(HOME)/bml/install/lib
+          PROGRESS = ON
+          PROGRESS_PATH= $(HOME)/qmd-progress/install/lib
+          BML_PATH= $(HOME)/bml/install/lib
         
 
 Make sure that the path where the PROGRESS and BML libraries are
@@ -386,9 +386,9 @@ Once latte is properly compiled with PROGRESS and BML and the tests are
 passing. Proceed to go inside the `/lammps/lib/latte` folder and add the
 following lines to the `Makefile.lammps` file:
 
-        latte_SYSINC  =  -I${bml_PATH}/install/include -I${progress_PATH}/install/include         
-        latte_SYSLIB  += -L${progress_PATH}/install/lib -lprogress -L${bml_PATH}/install/lib -lbml_fortran -lbml 
-        latte_SYSLIB  += -L${metis_PATH}/install -lmetis
+          latte_SYSINC  =  -I${bml_PATH}/install/include -I${progress_PATH}/install/include         
+          latte_SYSLIB  += -L${progress_PATH}/install/lib -lprogress -L${bml_PATH}/install/lib -lbml_fortran -lbml 
+          latte_SYSLIB  += -L${metis_PATH}/install -lmetis
         
 
 Once this lines are added, recompile lammps as before.
@@ -406,6 +406,29 @@ are using GNU compilers we can still benefit from the speed of the Intel
 LAPACK/BLAS implementation. So far, the best combination we have seen is
 to use the GNU compilers and the MKL(Intel) version of LAPACK/BLAS
 libraries.
+
+Note on Nudged elastic band (NEB) calculation
+=============================================
+
+To run NEB with lammps-latte we need the to install the following
+packages:
+
+          $ make yes-molecule
+          $ make yes-kspace
+          $ make yes-replica
+          $ make yes-rigid
+          $ make mpi 
+        
+
+The program meeds to be compiled with MPI and run with mpirun as
+follows:
+
+          
+          mpirun -np 14 --map-by node /home/cnegre/lammps/src/lmp_mpi -partition 14x1 -in in.neb | tee out
+          
+        
+
+In this case we are optimizing 14 replicas.
 
 Contacts:
 =========
