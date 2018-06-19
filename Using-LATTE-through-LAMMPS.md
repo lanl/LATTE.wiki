@@ -22,6 +22,11 @@ With the help of an interface we are now able to drive a molecular
 dynamics (MD) simulation with LAMMPS using the forces computed at the
 DFTB level of theory with LATTE. A Description of the latte-lammps
 interface can be found in <http://lammps.sandia.gov/doc/fix_latte.html>
+This interface has been developed by C. F. A. Negre, M. J. Cawkwell and
+S. J. Plimpton part of the EXAALT (Molecular Dynamics at the Exascale:
+Spanning the Accuracy, Length and Time Scales for Critical Problems in
+Materials Science) ECP ([Exascale Computing
+Project](https://www.exascaleproject.org/)).
 
 Requirements
 ============
@@ -36,7 +41,7 @@ installed:
 
 -   A `Fortran` compiler (`gfortran` for example)
 
--   The LAPACK and BLAS library (GNU `libblas` and `liblapack`
+-   The LAPACK and BLAS libraries (GNU `libblas` and `liblapack`
     for example)
 
 -   The `python` interpreter (not essential).
@@ -70,7 +75,7 @@ We will need to clone two essential repositories. One for LAMMPS:
 
 And another for LATTE:
 
-          $ cd; git clone git@github.com:lanl/LATTE.git
+          $ cd; git clone https://github.com/lanl/LATTE.git
         
 
 **NOTE:** Make sure your public ssh key is added to your github profile
@@ -151,7 +156,7 @@ the running files from program files.
 
           $ mkdir ~/example_water
           $ cd ~/example_water
-          $ cp ~/LATTE/example_lmp/wat_24.pdb . 
+          $ cp ~/LATTE/examples/lammps/water/wat.pdb .
         
 
 Now we need to transform the coordinates to the LAMMPS data file which
@@ -187,14 +192,14 @@ LAMMPS data format for more information:
 [`http://lammps.sandia.gov/doc/2001/data_format.html`](http://lammps.sandia.gov/doc/2001/data_format.html).
 For this example we are providing an already formated file which is
 located in:\
-`~/LATTE/example_lmp/data.wat_24.lmp`
+`~/LATTE/examples/lammps/water/wat.lmp`
 
-If a particula mass needs to be changed, this has to be done, not only
+If a particular mass needs to be changed, this has to be done, not only
 on the .lmp file, but also inside the “electrons.dat” file . This is a
 file located in `TBparams/electrons.dat`.
 
 There is a tool that can transform pdb to lmp formats back and forth
-which is part of the PROGRESS linbrary located in:
+which is part of the PROGRESS library located in:
 [`https://github.com/lanl/qmd-progress`](https://github.com/lanl/qmd-progress)
 If installed, a tool can be used to transform coordinates as follows:
 
@@ -208,10 +213,10 @@ cannot convert back from lammps to any other format. See source
 [code](https://sourceforge.net/p/openbabel/code/HEAD/tree/openbabel/trunk/src/formats/lmpdatformat.cpp).
 
 A general LAMMPS input file will have to be created. An example input
-file can be found in `~/LATTE/example_lmp/in.wat.lmp`. This file has to
-be copied to the running folder to be used in this tutorial.
+file can be found in `~/LATTE/examples/lammps/water/in.md`. This file
+has to be copied to the running folder to be used in this tutorial.
 
-          $ cp ~/LATTE/example_lmp/in.wat.lmp ~/example_water/
+          $ cp ~/LATTE/examples/lammps/water/in.md ~/example_water/
         
 
 For a precise definition of the keywords here used please refer to:\
@@ -221,7 +226,7 @@ There are some important points to notice:
 -   `units` must be set to `metal`
 
 -   `read_data` must be followed by the name of our data file. In this
-    case this is: `data.wat_24.lmp`.
+    case this is: `wat.lmp`.
 
 -   `atom_modify` must be followed by `sort 0 0.0` in order to avoid an
     error from resorting the coordinates.
@@ -229,36 +234,30 @@ There are some important points to notice:
 -   `fix 2 all latte NULL` will call the LATTE program to compute
     the forces.
 
-The following step is to setup the LATTE environment of input files and
-folders that will allow us to run the LAMMPS-LATTE calculations. For
-this we can just call a script from the running folder as follows:
-
-          $ cd ~/example_water
-          $ ~/LATTE/run_latte --setup  
-        
-
-This will automatically make all the necessary folders and input files
-used by latte. There are two important files that controls the latte
-programs these are `MDcontroller` and `TBparam/control.in `. A detailed
+A file that controls all the LATTE keywords is provided and needs to be
+copied to the running folder and renamed `latte.in`. A detailed
 Description of all these keywords can be found in:\
 [`https://github.com/lanl/LATTE/blob/master/Manual/LATTE_manual.pdf`](https://github.com/lanl/LATTE/blob/master/Manual/LATTE_manual.pdf)
 
-An alternative way to provide latte with the necessary keywords is to
-use a “latte.in” file inside the running folder. If this file is present
-latte will read the keywords from there. We provide and example file in
-`~/LATTE/example_lmp/latte.in`. Copy this file to the running folder as
-follows:
-
-          $ cd ~/example_water
-          $ cp ~/LATTE/example_lmp/latte.in .
+          $ cp ~/LATTE/examples/lammps/water/latte.fullscf.in ~/example_water/latte.in
         
 
-Finally, to run the calculation we just need to type the following
+Finally, we need to copy the Tight-binding parameters to the running
+folder. These TB parameters are located in `~/LATTE/TBparam`
+
+          $ cp -r ~/LATTE/TBparam  ~/example_water
+        
+
+In order to run the calculation we just need to type the following
 lines:
 
           $ cd ~/example_water
           $ ~/lammps/src/lmp_serial < in.wat
         
+
+If we want to control the number of threads that LATTE is using we can
+just set `export omp_num_threads=N` where N is the number of threads
+that we require.
 
 If we want to print the `log.lammps` with more frequency we can add the
 following lines to the `in.wat` file:
@@ -327,7 +326,7 @@ Clone the BML library (in your home directory) by doing[^1]:
         $ git clone git@github.com:lanl/bml.git
         
 
-Take a loot at the `example_build.sh` file which has a set of
+Take a look at the `example_build.sh` file which has a set of
 instructions for configuring. Configure the installation by typing:
 
         $ sh example_build.sh
@@ -377,23 +376,22 @@ following lines:
 Make sure that the path where the PROGRESS and BML libraries are
 installed are the correct ones. NOTE: Sometimes, depending on the
 architecture the libraries are installed in `/lib64` instead of `/lib`.
-After the afforemention changes done to the `makefile.CHOICES` file
-proceed Compiling with the “make” command as before.
+After the aforementioned changes are done to the `makefile.CHOICES`
+file, proceed compiling with the “make” command as before.
 
 Compiling with LAMMPS-LATTE
 ---------------------------
 
 Once latte is properly compiled with PROGRESS and BML and the tests are
-passing. Proceed to go inside the `/lammps/lib/latte` folder and change
-the following lines of the `Makefile.lammps` file:
+passing. Proceed to go inside the `/lammps/lib/latte` folder and add the
+following lines to the `Makefile.lammps` file:
 
-        latte_SYSINC  = -I${latte_PATH}/src -I${bml_PATH}/install/include -I${progress_PATH}/install/include     
-        
-        latte_SYSLIB  += -L${progress_PATH}/install/lib -lprogress -L${bml_PATH}/install/lib -lbml 
+        latte_SYSINC  =  -I${bml_PATH}/install/include -I${progress_PATH}/install/include         
+        latte_SYSLIB  += -L${progress_PATH}/install/lib -lprogress -L${bml_PATH}/install/lib -lbml_fortran -lbml 
         latte_SYSLIB  += -L${metis_PATH}/install -lmetis
         
 
-Once this lines are uncomment, recompile lammps as before.
+Once this lines are added, recompile lammps as before.
 
 Note on BLAS and LAPACK:
 ========================
@@ -405,9 +403,9 @@ are supporting both the GNU and Intel version of the libraries. The
 Intel version of the library can also be compiled with gfortran without
 problems since they are provided by the vendors. Sometimes even if we
 are using GNU compilers we can still benefit from the speed of the Intel
-LAPACK/BLAS implementation. So far the latter is the best combination we
-have seen is to use the GNU compilers and the MKL(Intel) version of
-LAPACK/BLAS libraries.
+LAPACK/BLAS implementation. So far, the best combination we have seen is
+to use the GNU compilers and the MKL(Intel) version of LAPACK/BLAS
+libraries.
 
 Contacts:
 =========
